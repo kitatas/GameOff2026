@@ -2,6 +2,7 @@
     "name": "Game.Presentation.Presenter",
     "rootNamespace": "",
     "references": [
+        "GUID:5866b7176a79446e997d71e22dc6d4bf",
         "GUID:75f7802d5bff415c971103152305ff01",
         "GUID:4a01bdd771fb4fa185cf903293105dd5",
         "GUID:971a1a12b7ee4e98af6b744cf0b29310",

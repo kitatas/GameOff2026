@@ -117,6 +117,7 @@ namespace GameOff2026.Game.Installer
                 entryPoints.Add<StaminaPresenter>();
                 entryPoints.Add<TapScreenPresenter>();
                 entryPoints.Add<TreasurePresenter>();
+                entryPoints.Add<VolumePresenter>();
             });
 
             // Facade
@@ -135,6 +136,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<StaminaFacade>(Lifetime.Scoped);
             builder.Register<TapScreenFacade>(Lifetime.Scoped);
             builder.Register<TreasureFacade>(Lifetime.Scoped);
+            builder.Register<VolumeFacade>(Lifetime.Scoped);
 
             // View
             builder.RegisterFindObjectsByType<GameModalButtonView>();
@@ -154,6 +156,7 @@ namespace GameOff2026.Game.Installer
             builder.RegisterComponentInHierarchy<StaminaView>();
             builder.RegisterComponentInHierarchy<TapScreenView>();
             builder.RegisterComponentInHierarchy<TreasureView>();
+            builder.RegisterComponentInHierarchy<VolumeView>();
         }
     }
 }
