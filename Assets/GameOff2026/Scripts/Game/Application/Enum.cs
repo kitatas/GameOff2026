@@ -78,6 +78,8 @@ namespace GameOff2026.Game.Application
         None = 0,
         Menu = 1,
         Shop = 2,
+        Account = 3,
+        Sound = 4,
     }
 
     public enum ShopItemId
