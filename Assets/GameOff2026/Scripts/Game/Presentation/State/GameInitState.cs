@@ -51,6 +51,7 @@ namespace GameOff2026.Game.Presentation.State
             await (
                 _dateUseCase.InitAsync(token),
                 _hudRootUseCase.FadeAsync(Fade.Out, token),
+                _shopUseCase.PublishShopsAsync(token),
                 _tapScreenUseCase.FadeAsync(Fade.In, token)
             );
         }
