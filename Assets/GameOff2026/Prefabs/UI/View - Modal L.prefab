@@ -352,7 +352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.7372549, g: 0.79607844, b: 0.49803922, a: 1}
+  m_Color: {r: 0.5803922, g: 0.6509804, b: 0.38431373, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -412,7 +412,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: uPalette::uPalette.Runtime.Core.Synchronizer.Color.GraphicColorSynchronizer
   _entryId:
-    _value: bfee496b-76d7-4b12-9238-2330bc38ce24
+    _value: 310527fa-6fa1-472c-8423-b14eb2e37f80
   _component: {fileID: 132172199804764998}
 --- !u!1 &5967700736415200875
 GameObject:
@@ -1659,19 +1659,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8553601747747649887, guid: 004c87d4d13144a3aaa98e97c4bc2e81, type: 3}
       propertyPath: m_fontColor.b
-      value: 0.49803922
+      value: 0.08627451
       objectReference: {fileID: 0}
     - target: {fileID: 8553601747747649887, guid: 004c87d4d13144a3aaa98e97c4bc2e81, type: 3}
       propertyPath: m_fontColor.g
-      value: 0.79607844
+      value: 0.14901961
       objectReference: {fileID: 0}
     - target: {fileID: 8553601747747649887, guid: 004c87d4d13144a3aaa98e97c4bc2e81, type: 3}
       propertyPath: m_fontColor.r
-      value: 0.7372549
+      value: 0.105882354
       objectReference: {fileID: 0}
     - target: {fileID: 8553601747747649887, guid: 004c87d4d13144a3aaa98e97c4bc2e81, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4286565308
+      value: 4279641627
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
