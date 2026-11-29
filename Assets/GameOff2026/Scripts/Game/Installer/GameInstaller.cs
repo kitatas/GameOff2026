@@ -108,6 +108,7 @@ namespace GameOff2026.Game.Installer
                 entryPoints.Add<FloorPresenter>();
                 entryPoints.Add<GameModalPresenter>();
                 entryPoints.Add<GameStatePresenter>();
+                entryPoints.Add<GiveUpPresenter>();
                 entryPoints.Add<HudRootPresenter>();
                 entryPoints.Add<InputPresenter>();
                 entryPoints.Add<MoneyPresenter>();
@@ -127,6 +128,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<FinishFacade>(Lifetime.Scoped);
             builder.Register<FloorFacade>(Lifetime.Scoped);
             builder.Register<GameModalFacade>(Lifetime.Scoped);
+            builder.Register<GiveUpFacade>(Lifetime.Scoped);
             builder.Register<HudRootFacade>(Lifetime.Scoped);
             builder.Register<InputFacade>(Lifetime.Scoped);
             builder.Register<MoneyFacade>(Lifetime.Scoped);
@@ -149,6 +151,7 @@ namespace GameOff2026.Game.Installer
             builder.RegisterComponentInHierarchy<FailView>();
             builder.RegisterComponentInHierarchy<FieldView>();
             builder.RegisterComponentInHierarchy<FloorView>();
+            builder.RegisterComponentInHierarchy<GiveUpView>();
             builder.RegisterComponentInHierarchy<HudRootView>();
             builder.RegisterComponentInHierarchy<MoneyView>();
             builder.RegisterComponentInHierarchy<MovementView>();
