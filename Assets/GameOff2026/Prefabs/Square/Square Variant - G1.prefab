@@ -121,7 +121,7 @@ PrefabInstance:
     - target: {fileID: 1485716437359638294, guid: c82727739508644c8b4ea5275b82d96f, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 239340381, guid: be7562a192ed940419706d7bdcb3c3f4, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1485716437359638294, guid: c82727739508644c8b4ea5275b82d96f, type: 3}
       propertyPath: m_SortingLayer
       value: 3
@@ -129,6 +129,10 @@ PrefabInstance:
     - target: {fileID: 1485716437359638294, guid: c82727739508644c8b4ea5275b82d96f, type: 3}
       propertyPath: m_SortingLayerID
       value: 783234701
+      objectReference: {fileID: 0}
+    - target: {fileID: 1485716437359638294, guid: c82727739508644c8b4ea5275b82d96f, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2003699143909611682, guid: c82727739508644c8b4ea5275b82d96f, type: 3}
       propertyPath: subSquareView

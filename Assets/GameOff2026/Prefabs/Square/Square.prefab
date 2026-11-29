@@ -105,3 +105,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Presentation.View::GameOff2026.Game.Presentation.View.SquareView
   spriteRenderer: {fileID: 1485716437359638294}
+  subSquareView: {fileID: 0}
