@@ -632,6 +632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Common.Presentation.View::GameOff2026.Common.Presentation.View.Button.CommonButtonView
   button: {fileID: 5246802005811675931}
+  seType: 1
 --- !u!114 &5246802005811675931 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6249248915454843581, guid: 004c87d4d13144a3aaa98e97c4bc2e81, type: 3}

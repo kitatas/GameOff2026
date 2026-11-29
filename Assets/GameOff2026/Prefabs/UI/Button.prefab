@@ -292,6 +292,10 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4279641627
       objectReference: {fileID: 0}
+    - target: {fileID: 410165679631013030, guid: 137a7bdeedfc540d4ab18a94b98b3666, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1949365754829200789, guid: 137a7bdeedfc540d4ab18a94b98b3666, type: 3}
       propertyPath: _entryId._value
       value: ea25c8b0-b582-485b-a007-427da451b879
