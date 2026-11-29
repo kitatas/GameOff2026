@@ -1,3 +1,6 @@
+using GameOff2026.Common.Presentation.Facade;
+using GameOff2026.Common.Presentation.Presenter;
+using GameOff2026.Common.Presentation.View.Button;
 using GameOff2026.Common.Utility;
 using GameOff2026.Game.Data.DataStore;
 using GameOff2026.Game.Data.Entity;
@@ -100,6 +103,7 @@ namespace GameOff2026.Game.Installer
             // Presenter
             builder.UseEntryPoints(Lifetime.Scoped, entryPoints =>
             {
+                entryPoints.Add<ButtonPresenter>();
                 entryPoints.Add<DatePresenter>();
                 entryPoints.Add<DayPresenter>();
                 entryPoints.Add<EventPresenter>();
@@ -122,6 +126,7 @@ namespace GameOff2026.Game.Installer
             });
 
             // Facade
+            builder.Register<ButtonFacade>(Lifetime.Scoped);
             builder.Register<DateFacade>(Lifetime.Scoped);
             builder.Register<DayFacade>(Lifetime.Scoped);
             builder.Register<FieldFacade>(Lifetime.Scoped);
@@ -142,6 +147,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<VolumeFacade>(Lifetime.Scoped);
 
             // View
+            builder.RegisterFindObjectsByType<BaseButtonView>();
             builder.RegisterFindObjectsByType<GameModalButtonView>();
             builder.RegisterFindObjectsByType<BaseGameModalView>();
             builder.RegisterComponentInHierarchy<ClearView>();

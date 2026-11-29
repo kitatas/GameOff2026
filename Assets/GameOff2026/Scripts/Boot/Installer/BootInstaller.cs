@@ -7,6 +7,10 @@ using GameOff2026.Boot.Presentation.Facade;
 using GameOff2026.Boot.Presentation.Presenter;
 using GameOff2026.Boot.Presentation.State;
 using GameOff2026.Boot.Presentation.View;
+using GameOff2026.Common.Presentation.Facade;
+using GameOff2026.Common.Presentation.Presenter;
+using GameOff2026.Common.Presentation.View.Button;
+using GameOff2026.Common.Utility;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -48,13 +52,16 @@ namespace GameOff2026.Boot.Installer
             builder.UseEntryPoints(Lifetime.Scoped, entryPoints =>
             {
                 entryPoints.Add<BootStatePresenter>();
+                entryPoints.Add<ButtonPresenter>();
                 entryPoints.Add<SplashPresenter>();
             });
 
             // Facade
+            builder.Register<ButtonFacade>(Lifetime.Scoped);
             builder.Register<SplashFacade>(Lifetime.Scoped);
 
             // View
+            builder.RegisterFindObjectsByType<BaseButtonView>();
             builder.RegisterComponentInHierarchy<SplashView>();
         }
     }

@@ -2,6 +2,10 @@
     "name": "Boot.Installer",
     "rootNamespace": "",
     "references": [
+        "GUID:4a01bdd771fb4fa185cf903293105dd5",
+        "GUID:971a1a12b7ee4e98af6b744cf0b29310",
+        "GUID:9d5c32becfe142b6a76da134d5e2bca2",
+        "GUID:bfcb18f2f4554e3788a8938740d29254",
         "GUID:56c4833202144518a94c5a11a499ae2d",
         "GUID:18924d0034b248dba67220b6d6d6ddfb",
         "GUID:2ffa5809009a4814b8808a61ace118a0",
