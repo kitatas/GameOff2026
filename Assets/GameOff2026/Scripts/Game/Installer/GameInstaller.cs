@@ -132,6 +132,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<MoneyFacade>(Lifetime.Scoped);
             builder.Register<MovementFacade>(Lifetime.Scoped);
             builder.Register<PlayerFacade>(Lifetime.Scoped);
+            builder.Register<PurchasedFacade>(Lifetime.Scoped);
             builder.Register<ShopFacade>(Lifetime.Scoped);
             builder.Register<StaminaFacade>(Lifetime.Scoped);
             builder.Register<TapScreenFacade>(Lifetime.Scoped);
@@ -152,6 +153,7 @@ namespace GameOff2026.Game.Installer
             builder.RegisterComponentInHierarchy<MoneyView>();
             builder.RegisterComponentInHierarchy<MovementView>();
             builder.RegisterComponentInHierarchy<PlayerView>();
+            builder.RegisterComponentInHierarchy<PurchasedView>();
             builder.RegisterComponentInHierarchy<ShopView>();
             builder.RegisterComponentInHierarchy<StaminaView>();
             builder.RegisterComponentInHierarchy<TapScreenView>();

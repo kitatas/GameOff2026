@@ -14,16 +14,18 @@ namespace GameOff2026.Game.Presentation.Presenter
         private readonly ItemUseCase _itemUseCase;
         private readonly MoneyUseCase _moneyUseCase;
         private readonly ShopUseCase _shopUseCase;
+        private readonly PurchasedFacade _purchasedFacade;
         private readonly ShopFacade _shopFacade;
         private readonly CancellationTokenSource _tokenSource;
         private readonly CompositeDisposable _disposable;
 
         public ShopPresenter(ItemUseCase itemUseCase, MoneyUseCase moneyUseCase, ShopUseCase shopUseCase,
-            ShopFacade shopFacade)
+            PurchasedFacade purchasedFacade, ShopFacade shopFacade)
         {
             _itemUseCase = itemUseCase;
             _moneyUseCase = moneyUseCase;
             _shopUseCase = shopUseCase;
+            _purchasedFacade = purchasedFacade;
             _shopFacade = shopFacade;
             _tokenSource = new CancellationTokenSource();
             _disposable = new CompositeDisposable();
@@ -31,6 +33,10 @@ namespace GameOff2026.Game.Presentation.Presenter
 
         void IStartable.Start()
         {
+            _shopUseCase.shops
+                .Subscribe(_purchasedFacade.RenderAsync)
+                .AddTo(_disposable);
+
             _shopUseCase.shops
                 .Subscribe(_shopFacade.RenderAsync)
                 .AddTo(_disposable);
