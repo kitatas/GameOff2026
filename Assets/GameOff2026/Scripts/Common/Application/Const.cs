@@ -19,11 +19,13 @@ namespace GameOff2026.Common.Application
 
         public const string UNKNOWN_ERROR = "UNKNOWN_ERROR";
         public const string MAX_RETRY = "MAX_RETRY";
+        public const string FAILED_TO_CREATE_UID = "FAILED_TO_CREATE_UID";
         public const string FAILED_TO_DESERIALIZE_MASTER = "FAILED_TO_DESERIALIZE_MASTER";
         public const string FAILED_TO_FETCH_MASTER = "FAILED_TO_FETCH_MASTER";
         public const string FAILED_TO_FETCH_PAYLOAD = "FAILED_TO_FETCH_PAYLOAD";
         public const string FAILED_TO_FETCH_RECORD = "FAILED_TO_FETCH_RECORD";
         public const string FAILED_TO_LOAD_SCENE = "FAILED_TO_LOAD_SCENE";
+        public const string FAILED_TO_LOGIN = "FAILED_TO_LOGIN";
         public const string INVALID_BOOT_MODAL = "INVALID_BOOT_MODAL";
         public const string INVALID_DATE = "INVALID_DATE";
         public const string INVALID_DISPLAY_NAME = "INVALID_DISPLAY_NAME";

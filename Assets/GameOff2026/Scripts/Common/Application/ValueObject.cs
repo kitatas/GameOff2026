@@ -202,6 +202,18 @@ namespace GameOff2026.Common.Application
         }
     }
 
+    public sealed class LoginResultVO
+    {
+        public readonly bool isSuccess;
+        public readonly bool isRegistered;
+
+        public LoginResultVO(bool isSuccess, bool isRegistered)
+        {
+            this.isSuccess = isSuccess;
+            this.isRegistered = isRegistered;
+        }
+    }
+
     public sealed class UserDisplayNameVO
     {
         public readonly string value;
@@ -279,10 +291,12 @@ namespace GameOff2026.Common.Application
     public sealed class UserVO
     {
         public readonly LocalUserVO localUser;
+        public readonly PlayFabUserVO playFabUser;
 
-        public UserVO(LocalUserVO localUser)
+        public UserVO(LocalUserVO localUser, PlayFabUserVO playFabUser)
         {
             this.localUser = localUser;
+            this.playFabUser = playFabUser;
         }
     }
 
