@@ -10,15 +10,12 @@ namespace GameOff2026.Game.Presentation.State
         private readonly DateUseCase _dateUseCase;
         private readonly DayUseCase _dayUseCase;
         private readonly StaminaUseCase _staminaUseCase;
-        private readonly TreasureUseCase _treasureUseCase;
 
-        public GameReturnState(DateUseCase dateUseCase, DayUseCase dayUseCase, StaminaUseCase staminaUseCase,
-            TreasureUseCase treasureUseCase)
+        public GameReturnState(DateUseCase dateUseCase, DayUseCase dayUseCase, StaminaUseCase staminaUseCase)
         {
             _dateUseCase = dateUseCase;
             _dayUseCase = dayUseCase;
             _staminaUseCase = staminaUseCase;
-            _treasureUseCase = treasureUseCase;
         }
 
         public override GameState state => GameState.Return;
@@ -29,7 +26,6 @@ namespace GameOff2026.Game.Presentation.State
 
             _dayUseCase.Dawn();
             _staminaUseCase.Refresh();
-            _treasureUseCase.SetUp();
 
             return GameState.SetUp;
         }

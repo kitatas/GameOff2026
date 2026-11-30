@@ -18,11 +18,12 @@ namespace GameOff2026.Game.Presentation.State
         private readonly ShopUseCase _shopUseCase;
         private readonly StaminaUseCase _staminaUseCase;
         private readonly TapScreenUseCase _tapScreenUseCase;
+        private readonly TreasureUseCase _treasureUseCase;
 
         public GameInitState(AchievementUseCase achievementUseCase, DateUseCase dateUseCase, DayUseCase dayUseCase,
             FloorUseCase floorUseCase, HudRootUseCase hudRootUseCase, MoneyUseCase moneyUseCase,
             RankingUseCase rankingUseCase, ShopUseCase shopUseCase, StaminaUseCase staminaUseCase,
-            TapScreenUseCase tapScreenUseCase)
+            TapScreenUseCase tapScreenUseCase, TreasureUseCase treasureUseCase)
         {
             _achievementUseCase = achievementUseCase;
             _dateUseCase = dateUseCase;
@@ -34,6 +35,7 @@ namespace GameOff2026.Game.Presentation.State
             _shopUseCase = shopUseCase;
             _staminaUseCase = staminaUseCase;
             _tapScreenUseCase = tapScreenUseCase;
+            _treasureUseCase = treasureUseCase;
         }
 
         public override GameState state => GameState.Init;
@@ -52,6 +54,7 @@ namespace GameOff2026.Game.Presentation.State
             _dayUseCase.Init();
             _shopUseCase.Init();
             _staminaUseCase.Init();
+            _treasureUseCase.Init();
 
             await (
                 _achievementUseCase.PublishAchievementContentsAsync(token),

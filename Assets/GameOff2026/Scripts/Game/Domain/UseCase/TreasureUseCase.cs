@@ -17,7 +17,7 @@ namespace GameOff2026.Game.Domain.UseCase
 
         public ReadOnlyReactiveProperty<int> treasure => _treasure.ToReadOnlyReactiveProperty();
 
-        public void SetUp()
+        public void Init()
         {
             _treasureEntity.Reset();
             _treasure.Value = _treasureEntity.value;
