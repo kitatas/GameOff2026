@@ -24,6 +24,7 @@ namespace GameOff2026.Common.Application
         public const string FAILED_TO_FETCH_PAYLOAD = "FAILED_TO_FETCH_PAYLOAD";
         public const string FAILED_TO_FETCH_RECORD = "FAILED_TO_FETCH_RECORD";
         public const string FAILED_TO_LOAD_SCENE = "FAILED_TO_LOAD_SCENE";
+        public const string INVALID_BOOT_MODAL = "INVALID_BOOT_MODAL";
         public const string INVALID_DATE = "INVALID_DATE";
         public const string INVALID_DISPLAY_NAME = "INVALID_DISPLAY_NAME";
         public const string INVALID_DISPLAY_NAME_LENGTH = "INVALID_DISPLAY_NAME_LENGTH";

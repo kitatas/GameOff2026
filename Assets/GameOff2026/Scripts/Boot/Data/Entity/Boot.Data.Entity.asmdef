@@ -2,6 +2,7 @@
     "name": "Boot.Data.Entity",
     "rootNamespace": "",
     "references": [
+        "GUID:5866b7176a79446e997d71e22dc6d4bf",
         "GUID:71b7b8216b1d4703afa772f6709d64cb",
         "GUID:4bfb4324823a46ce9e2ef219590c604e"
     ],

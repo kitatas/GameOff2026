@@ -7,6 +7,8 @@ using GameOff2026.Boot.Presentation.Facade;
 using GameOff2026.Boot.Presentation.Presenter;
 using GameOff2026.Boot.Presentation.State;
 using GameOff2026.Boot.Presentation.View;
+using GameOff2026.Boot.Presentation.View.Button;
+using GameOff2026.Boot.Presentation.View.Modal;
 using GameOff2026.Common.Presentation.Facade;
 using GameOff2026.Common.Presentation.Presenter;
 using GameOff2026.Common.Presentation.View.Button;
@@ -27,9 +29,11 @@ namespace GameOff2026.Boot.Installer
             builder.RegisterInstance<SplashTable>(splashTable);
 
             // Entity
+            builder.Register<BootModalEntity>(Lifetime.Scoped);
             builder.Register<BootStateEntity>(Lifetime.Scoped);
 
             // Ports
+            builder.Register<BootModalPorts>(Lifetime.Scoped);
             builder.Register<BootStatePorts>(Lifetime.Scoped);
             builder.Register<SplashPorts>(Lifetime.Scoped);
 
@@ -37,6 +41,7 @@ namespace GameOff2026.Boot.Installer
             builder.Register<SplashRepository>(Lifetime.Scoped);
 
             // UseCase
+            builder.Register<BootModalUseCase>(Lifetime.Scoped);
             builder.Register<BootStateUseCase>(Lifetime.Scoped);
             builder.Register<LoginUseCase>(Lifetime.Scoped);
             builder.Register<ResourceUseCase>(Lifetime.Scoped);
@@ -51,17 +56,21 @@ namespace GameOff2026.Boot.Installer
             // Presenter
             builder.UseEntryPoints(Lifetime.Scoped, entryPoints =>
             {
+                entryPoints.Add<BootModalPresenter>();
                 entryPoints.Add<BootStatePresenter>();
                 entryPoints.Add<ButtonPresenter>();
                 entryPoints.Add<SplashPresenter>();
             });
 
             // Facade
+            builder.Register<BootModalFacade>(Lifetime.Scoped);
             builder.Register<ButtonFacade>(Lifetime.Scoped);
             builder.Register<SplashFacade>(Lifetime.Scoped);
 
             // View
             builder.RegisterFindObjectsByType<BaseButtonView>();
+            builder.RegisterFindObjectsByType<BootModalButtonView>();
+            builder.RegisterFindObjectsByType<BaseBootModalView>();
             builder.RegisterComponentInHierarchy<SplashView>();
         }
     }

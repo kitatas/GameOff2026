@@ -15,4 +15,10 @@ namespace GameOff2026.Boot.Application
         Developer = 1,
         PlayFab = 2,
     }
+
+    public enum BootModalType
+    {
+        None = 0,
+        Name = 1,
+    }
 }
