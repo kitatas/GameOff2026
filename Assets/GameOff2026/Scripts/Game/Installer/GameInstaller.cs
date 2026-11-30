@@ -108,6 +108,7 @@ namespace GameOff2026.Game.Installer
                 entryPoints.Add<ButtonPresenter>();
                 entryPoints.Add<DatePresenter>();
                 entryPoints.Add<DayPresenter>();
+                entryPoints.Add<DeletePresenter>();
                 entryPoints.Add<EventPresenter>();
                 entryPoints.Add<FieldPresenter>();
                 entryPoints.Add<FinishPresenter>();
@@ -132,6 +133,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<ButtonFacade>(Lifetime.Scoped);
             builder.Register<DateFacade>(Lifetime.Scoped);
             builder.Register<DayFacade>(Lifetime.Scoped);
+            builder.Register<DeleteFacade>(Lifetime.Scoped);
             builder.Register<FieldFacade>(Lifetime.Scoped);
             builder.Register<FinishFacade>(Lifetime.Scoped);
             builder.Register<FloorFacade>(Lifetime.Scoped);
@@ -157,6 +159,7 @@ namespace GameOff2026.Game.Installer
             builder.RegisterComponentInHierarchy<DateShiftButtonView>();
             builder.RegisterComponentInHierarchy<DateView>();
             builder.RegisterComponentInHierarchy<DayView>();
+            builder.RegisterComponentInHierarchy<DeleteView>();
             builder.RegisterComponentInHierarchy<DisplayNameView>();
             builder.RegisterComponentInHierarchy<FailView>();
             builder.RegisterComponentInHierarchy<FieldView>();

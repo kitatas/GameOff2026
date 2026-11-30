@@ -10,11 +10,14 @@ namespace GameOff2026.Game.Domain.UseCase
     {
         private readonly UserEntity _userEntity;
         private readonly PlayFabRepository _playFabRepository;
+        private readonly SaveRepository _saveRepository;
 
-        public AccountUseCase(UserEntity userEntity, PlayFabRepository playFabRepository)
+        public AccountUseCase(UserEntity userEntity, PlayFabRepository playFabRepository,
+            SaveRepository saveRepository)
         {
             _userEntity = userEntity;
             _playFabRepository = playFabRepository;
+            _saveRepository = saveRepository;
         }
 
         public UserVO user => _userEntity.value;
@@ -23,6 +26,12 @@ namespace GameOff2026.Game.Domain.UseCase
         {
             var displayName = await _playFabRepository.UpdateDisplayNameAsync(userDisplayName.value, token);
             _userEntity.SetDisplayName(displayName);
+        }
+
+        public void Delete()
+        {
+            _userEntity.ClearAchievement();
+            _saveRepository.Delete();
         }
     }
 }

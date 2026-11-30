@@ -82,6 +82,8 @@ namespace GameOff2026.Game.Application
         Sound = 4,
         GiveUpConfirm = 5,
         GiveUpComplete = 6,
+        DeleteConfirm = 7,
+        DeleteComplete = 8,
     }
 
     public enum ShopItemId
