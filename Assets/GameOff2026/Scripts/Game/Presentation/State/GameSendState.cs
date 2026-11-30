@@ -1,16 +1,48 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using GameOff2026.Common.Application;
+using GameOff2026.Common.Domain.UseCase;
+using GameOff2026.Common.Utility;
 using GameOff2026.Game.Application;
+using GameOff2026.Game.Domain.UseCase;
 
 namespace GameOff2026.Game.Presentation.State
 {
     public sealed class GameSendState : BaseGameState
     {
+        private readonly LoadingUseCase _loadingUseCase;
+        private readonly SendUseCase _sendUseCase;
+
+        public GameSendState(LoadingUseCase loadingUseCase, SendUseCase sendUseCase)
+        {
+            _loadingUseCase = loadingUseCase;
+            _sendUseCase = sendUseCase;
+        }
+
         public override GameState state => GameState.Send;
 
-        public override UniTask<GameState> TickAsync(CancellationToken token)
+        public override async UniTask<GameState> TickAsync(CancellationToken token)
         {
-            return UniTask.FromResult(GameState.Finish);
+            // TODO: check online mode
+            {
+                await SendAsync(token);
+            }
+
+            return GameState.Finish;
+        }
+
+        private async UniTask SendAsync(CancellationToken token)
+        {
+            await _loadingUseCase.FadeAsync(Fade.In, token);
+            await (
+                _sendUseCase.SendScoreAsync(token)
+            );
+
+            // 更新後の Ranking が取得されるように暫定的な待機
+            await UniTaskHelper.DelayAsync(1.0f, token);
+            await _loadingUseCase.FadeAsync(Fade.Out, token);
+
+            // TODO: show ranking modal
         }
     }
 }

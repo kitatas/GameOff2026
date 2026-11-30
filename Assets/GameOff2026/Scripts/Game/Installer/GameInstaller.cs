@@ -83,6 +83,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<MoneyUseCase>(Lifetime.Scoped);
             builder.Register<MovementUseCase>(Lifetime.Scoped);
             builder.Register<PlayerUseCase>(Lifetime.Scoped);
+            builder.Register<SendUseCase>(Lifetime.Scoped);
             builder.Register<ShopUseCase>(Lifetime.Scoped);
             builder.Register<StaminaUseCase>(Lifetime.Scoped);
             builder.Register<TapScreenUseCase>(Lifetime.Scoped);
