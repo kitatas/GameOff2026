@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using GameOff2026.Common.Application;
 using UniEx;
 using UnityEngine;
@@ -342,5 +343,31 @@ namespace GameOff2026.Game.Application
 
         public bool isSoldOut => shopItem.isUniq && purchasedItem.count > 0;
         public bool canBuy => !isSoldOut && isEnoughMoney;
+    }
+
+    public sealed class RankingVO
+    {
+        public readonly IEnumerable<RankingEntryVO> entries;
+
+        public RankingVO(IEnumerable<RankingEntryVO> entries)
+        {
+            this.entries = entries;
+        }
+    }
+
+    public sealed class RankingEntryVO
+    {
+        public readonly int rank;
+        public readonly string displayName;
+        public readonly string score;
+        public readonly bool isSelf;
+
+        public RankingEntryVO(int rank, string displayName, string score, bool isSelf)
+        {
+            this.rank = rank;
+            this.displayName = displayName;
+            this.score = score;
+            this.isSelf = isSelf;
+        }
     }
 }

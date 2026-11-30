@@ -57,6 +57,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<GameStatePorts>(Lifetime.Scoped);
             builder.Register<HudRootPorts>(Lifetime.Scoped);
             builder.Register<MovementPorts>(Lifetime.Scoped);
+            builder.Register<RankingPorts>(Lifetime.Scoped);
             builder.Register<ShopPorts>(Lifetime.Scoped);
             builder.Register<TapScreenPorts>(Lifetime.Scoped);
 
@@ -83,6 +84,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<MoneyUseCase>(Lifetime.Scoped);
             builder.Register<MovementUseCase>(Lifetime.Scoped);
             builder.Register<PlayerUseCase>(Lifetime.Scoped);
+            builder.Register<RankingUseCase>(Lifetime.Scoped);
             builder.Register<SendUseCase>(Lifetime.Scoped);
             builder.Register<ShopUseCase>(Lifetime.Scoped);
             builder.Register<StaminaUseCase>(Lifetime.Scoped);
@@ -122,6 +124,7 @@ namespace GameOff2026.Game.Installer
                 entryPoints.Add<MoneyPresenter>();
                 entryPoints.Add<MovementPresenter>();
                 entryPoints.Add<PlayerPresenter>();
+                entryPoints.Add<RankingPresenter>();
                 entryPoints.Add<ShopPresenter>();
                 entryPoints.Add<StaminaPresenter>();
                 entryPoints.Add<TapScreenPresenter>();
@@ -146,6 +149,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<MovementFacade>(Lifetime.Scoped);
             builder.Register<PlayerFacade>(Lifetime.Scoped);
             builder.Register<PurchasedFacade>(Lifetime.Scoped);
+            builder.Register<RankingFacade>(Lifetime.Scoped);
             builder.Register<ShopFacade>(Lifetime.Scoped);
             builder.Register<StaminaFacade>(Lifetime.Scoped);
             builder.Register<TapScreenFacade>(Lifetime.Scoped);
@@ -171,6 +175,7 @@ namespace GameOff2026.Game.Installer
             builder.RegisterComponentInHierarchy<MovementView>();
             builder.RegisterComponentInHierarchy<PlayerView>();
             builder.RegisterComponentInHierarchy<PurchasedView>();
+            builder.RegisterComponentInHierarchy<RankingView>();
             builder.RegisterComponentInHierarchy<ShopView>();
             builder.RegisterComponentInHierarchy<StaminaView>();
             builder.RegisterComponentInHierarchy<TapScreenView>();
