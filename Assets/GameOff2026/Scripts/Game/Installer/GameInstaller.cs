@@ -171,6 +171,7 @@ namespace GameOff2026.Game.Installer
             builder.RegisterComponentInHierarchy<StaminaView>();
             builder.RegisterComponentInHierarchy<TapScreenView>();
             builder.RegisterComponentInHierarchy<TreasureView>();
+            builder.RegisterComponentInHierarchy<UidView>();
             builder.RegisterComponentInHierarchy<VolumeView>();
         }
     }
