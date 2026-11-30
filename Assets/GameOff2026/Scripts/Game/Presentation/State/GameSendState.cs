@@ -10,13 +10,15 @@ namespace GameOff2026.Game.Presentation.State
 {
     public sealed class GameSendState : BaseGameState
     {
+        private readonly GameModalUseCase _gameModalUseCase;
         private readonly LoadingUseCase _loadingUseCase;
         private readonly SendUseCase _sendUseCase;
 
-        public GameSendState(LoadingUseCase loadingUseCase, SendUseCase sendUseCase)
+        public GameSendState(LoadingUseCase loadingUseCase, SendUseCase sendUseCase, GameModalUseCase gameModalUseCase)
         {
             _loadingUseCase = loadingUseCase;
             _sendUseCase = sendUseCase;
+            _gameModalUseCase = gameModalUseCase;
         }
 
         public override GameState state => GameState.Send;
@@ -42,7 +44,8 @@ namespace GameOff2026.Game.Presentation.State
             await UniTaskHelper.DelayAsync(1.0f, token);
             await _loadingUseCase.FadeAsync(Fade.Out, token);
 
-            // TODO: show ranking modal
+            var modal = new GameModalVO(GameModalType.Ranking, Fade.In);
+            await _gameModalUseCase.FadeAsync(modal, token);
         }
     }
 }
