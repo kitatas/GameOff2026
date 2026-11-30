@@ -67,6 +67,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<TreasurePriceRepository>(Lifetime.Scoped);
 
             // UseCase
+            builder.Register<AccountUseCase>(Lifetime.Singleton);
             builder.Register<DateUseCase>(Lifetime.Scoped);
             builder.Register<DayUseCase>(Lifetime.Scoped);
             builder.Register<EnemyWanderUseCase>(Lifetime.Scoped);
@@ -103,6 +104,7 @@ namespace GameOff2026.Game.Installer
             // Presenter
             builder.UseEntryPoints(Lifetime.Scoped, entryPoints =>
             {
+                entryPoints.Add<AccountPresenter>();
                 entryPoints.Add<ButtonPresenter>();
                 entryPoints.Add<DatePresenter>();
                 entryPoints.Add<DayPresenter>();
@@ -126,6 +128,7 @@ namespace GameOff2026.Game.Installer
             });
 
             // Facade
+            builder.Register<AccountFacade>(Lifetime.Scoped);
             builder.Register<ButtonFacade>(Lifetime.Scoped);
             builder.Register<DateFacade>(Lifetime.Scoped);
             builder.Register<DayFacade>(Lifetime.Scoped);
@@ -154,6 +157,7 @@ namespace GameOff2026.Game.Installer
             builder.RegisterComponentInHierarchy<DateShiftButtonView>();
             builder.RegisterComponentInHierarchy<DateView>();
             builder.RegisterComponentInHierarchy<DayView>();
+            builder.RegisterComponentInHierarchy<DisplayNameView>();
             builder.RegisterComponentInHierarchy<FailView>();
             builder.RegisterComponentInHierarchy<FieldView>();
             builder.RegisterComponentInHierarchy<FloorView>();
