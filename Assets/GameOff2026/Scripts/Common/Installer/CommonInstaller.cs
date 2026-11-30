@@ -1,3 +1,4 @@
+using GameOff2026.Common.Data.DataStore;
 using GameOff2026.Common.Data.Entity;
 using GameOff2026.Common.Domain.Ports;
 using GameOff2026.Common.Domain.Repository;
@@ -17,6 +18,9 @@ namespace GameOff2026.Common.Installer
         protected override void Configure(IContainerBuilder builder)
         {
             builder.RegisterMessagePipe();
+            
+            // DataStore
+            builder.Register<PlayFabTitleData>(Lifetime.Singleton);
 
             // Entity
             builder.Register<RetryCountEntity>(Lifetime.Singleton);
@@ -29,6 +33,7 @@ namespace GameOff2026.Common.Installer
             // Repository
             builder.Register<CriSoundRepository>(Lifetime.Singleton).As<ISoundRepository>();
             builder.Register<LocaleRepository>(Lifetime.Singleton);
+            builder.Register<PlayFabRepository>(Lifetime.Singleton);
             builder.Register<SaveRepository>(Lifetime.Singleton);
 
             // UseCase

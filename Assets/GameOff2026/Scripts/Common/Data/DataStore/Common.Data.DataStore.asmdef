@@ -2,7 +2,8 @@
     "name": "Common.Data.DataStore",
     "rootNamespace": "",
     "references": [
-        "GUID:5866b7176a79446e997d71e22dc6d4bf"
+        "GUID:5866b7176a79446e997d71e22dc6d4bf",
+        "GUID:0da6d172d18a54e4389d0dce1e1ffdf2"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

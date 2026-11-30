@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using Cysharp.Text;
+using UniEx;
 using UnityEngine;
 
 namespace GameOff2026.Common.Application
@@ -171,6 +173,106 @@ namespace GameOff2026.Common.Application
         public LocalUserVO(string id)
         {
             this.id = id;
+        }
+    }
+
+    public sealed class PlayFabRankingEntryVO
+    {
+        public readonly string entityId;
+        public readonly int rank;
+        public readonly string displayName;
+        public readonly string score;
+
+        public PlayFabRankingEntryVO(string entityId, int rank, string displayName, string score)
+        {
+            this.entityId = entityId;
+            this.rank = rank;
+            this.displayName = displayName;
+            this.score = score;
+        }
+    }
+
+    public sealed class PlayFabRankingVO
+    {
+        public readonly IEnumerable<PlayFabRankingEntryVO> entries;
+
+        public PlayFabRankingVO(IEnumerable<PlayFabRankingEntryVO> entries)
+        {
+            this.entries = entries;
+        }
+    }
+
+    public sealed class UserDisplayNameVO
+    {
+        public readonly string value;
+
+        private UserDisplayNameVO()
+        {
+            this.value = "";
+        }
+
+        public UserDisplayNameVO(string value)
+        {
+            if (string.IsNullOrEmpty(value) || string.IsNullOrWhiteSpace(value))
+                throw new RetryExceptionVO(ExceptionConfig.INVALID_DISPLAY_NAME);
+
+            if (value.Length.IsBetween(3, 10) == false)
+                throw new RetryExceptionVO(ExceptionConfig.INVALID_DISPLAY_NAME_LENGTH);
+
+            this.value = value;
+        }
+
+        public static UserDisplayNameVO Create()
+        {
+            return new UserDisplayNameVO();
+        }
+    }
+
+    public sealed class ProgressVO
+    {
+        public readonly int type;
+        public readonly int value;
+
+        public ProgressVO(int type, int value)
+        {
+            this.type = type;
+            this.value = value;
+        }
+    }
+
+    public sealed class PlayFabUserVO
+    {
+        public readonly string playFabId;
+        public readonly string entityId;
+        public readonly bool isNewly;
+        public readonly UserDisplayNameVO displayName;
+        public readonly ProgressVO[] progresses;
+
+        public PlayFabUserVO(string playFabId, string entityId, bool isNewly, UserDisplayNameVO displayName,
+            ProgressVO[] progresses)
+        {
+            this.playFabId = playFabId;
+            this.entityId = entityId;
+            this.isNewly = isNewly;
+            this.displayName = displayName;
+            this.progresses = progresses;
+        }
+
+        public static PlayFabUserVO CreateDummy()
+        {
+            return new PlayFabUserVO("", "", false, UserDisplayNameVO.Create(), Array.Empty<ProgressVO>());
+        }
+
+        public static PlayFabUserVO UpdateDisplayName(PlayFabUserVO playFabUser, UserDisplayNameVO displayName)
+        {
+            return new PlayFabUserVO(playFabUser.playFabId, playFabUser.entityId, playFabUser.isNewly,
+                displayName, playFabUser.progresses);
+        }
+
+        public static PlayFabUserVO UpdateProgresses(PlayFabUserVO playFabUser, ProgressVO[] progresses)
+        {
+            return new PlayFabUserVO(playFabUser.playFabId, playFabUser.entityId, playFabUser.isNewly,
+                playFabUser.displayName, progresses);
         }
     }
 

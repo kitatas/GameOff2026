@@ -19,8 +19,14 @@ namespace GameOff2026.Common.Application
 
         public const string UNKNOWN_ERROR = "UNKNOWN_ERROR";
         public const string MAX_RETRY = "MAX_RETRY";
+        public const string FAILED_TO_DESERIALIZE_MASTER = "FAILED_TO_DESERIALIZE_MASTER";
+        public const string FAILED_TO_FETCH_MASTER = "FAILED_TO_FETCH_MASTER";
+        public const string FAILED_TO_FETCH_PAYLOAD = "FAILED_TO_FETCH_PAYLOAD";
+        public const string FAILED_TO_FETCH_RECORD = "FAILED_TO_FETCH_RECORD";
         public const string FAILED_TO_LOAD_SCENE = "FAILED_TO_LOAD_SCENE";
         public const string INVALID_DATE = "INVALID_DATE";
+        public const string INVALID_DISPLAY_NAME = "INVALID_DISPLAY_NAME";
+        public const string INVALID_DISPLAY_NAME_LENGTH = "INVALID_DISPLAY_NAME_LENGTH";
         public const string INVALID_DURATION = "INVALID_DURATION";
         public const string INVALID_FADE = "INVALID_FADE";
         public const string INVALID_FIELD = "INVALID_FIELD";
@@ -74,5 +80,23 @@ namespace GameOff2026.Common.Application
     public sealed class SoundConfig
     {
         public const float INIT_VOLUME = 0.7f;
+    }
+
+    public sealed class PlayFabConfig
+    {
+#if UNITY_EDITOR
+        public const string TITLE_ID = "";
+#else
+        public const string TITLE_ID = "";
+#endif
+
+        public const string SCORE_RANKING_KEY = "";
+        public const string SCORE_KEY = "";
+        public const string ACHIEVEMENT_KEY = "";
+        public const string PROGRESS_KEY = "";
+        public const string APP_VERSION_KEY = "";
+
+        public const int CREATE_UID_RETRY_COUNT = 10;
+        public const int RANKING_RETRY_COUNT = 100;
     }
 }
