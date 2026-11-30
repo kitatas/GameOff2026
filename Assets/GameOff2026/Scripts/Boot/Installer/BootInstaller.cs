@@ -43,6 +43,7 @@ namespace GameOff2026.Boot.Installer
             // UseCase
             builder.Register<BootModalUseCase>(Lifetime.Scoped);
             builder.Register<BootStateUseCase>(Lifetime.Scoped);
+            builder.Register<DisplayNameUseCase>(Lifetime.Scoped);
             builder.Register<LoginUseCase>(Lifetime.Scoped);
             builder.Register<ResourceUseCase>(Lifetime.Scoped);
             builder.Register<SplashUseCase>(Lifetime.Scoped);
@@ -59,18 +60,21 @@ namespace GameOff2026.Boot.Installer
                 entryPoints.Add<BootModalPresenter>();
                 entryPoints.Add<BootStatePresenter>();
                 entryPoints.Add<ButtonPresenter>();
+                entryPoints.Add<DisplayNamePresenter>();
                 entryPoints.Add<SplashPresenter>();
             });
 
             // Facade
             builder.Register<BootModalFacade>(Lifetime.Scoped);
             builder.Register<ButtonFacade>(Lifetime.Scoped);
+            builder.Register<DisplayNameFacade>(Lifetime.Scoped);
             builder.Register<SplashFacade>(Lifetime.Scoped);
 
             // View
             builder.RegisterFindObjectsByType<BaseButtonView>();
             builder.RegisterFindObjectsByType<BootModalButtonView>();
             builder.RegisterFindObjectsByType<BaseBootModalView>();
+            builder.RegisterComponentInHierarchy<DisplayNameModalView>();
             builder.RegisterComponentInHierarchy<SplashView>();
         }
     }
