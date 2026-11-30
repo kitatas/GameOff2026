@@ -80,6 +80,7 @@ namespace GameOff2026.Common.Application
     public sealed class LocaleConfig
     {
         public const string TABLE_NAME = "LocaleTable";
+        public const string ACHIEVEMENT_CONTENT_KEY = "Achievement_{0}";
     }
 
     public sealed class SoundConfig

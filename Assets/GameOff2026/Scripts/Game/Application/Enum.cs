@@ -85,6 +85,7 @@ namespace GameOff2026.Game.Application
         DeleteConfirm = 7,
         DeleteComplete = 8,
         Ranking = 9,
+        Achievement = 10,
     }
 
     public enum ShopItemId

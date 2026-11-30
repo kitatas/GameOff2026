@@ -50,6 +50,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<TreasurePriceRateEntity>(Lifetime.Scoped);
 
             // Ports
+            builder.Register<AchievementPorts>(Lifetime.Scoped);
             builder.Register<DatePorts>(Lifetime.Scoped);
             builder.Register<EventPorts>(Lifetime.Scoped);
             builder.Register<FieldPorts>(Lifetime.Scoped);
@@ -71,6 +72,7 @@ namespace GameOff2026.Game.Installer
 
             // UseCase
             builder.Register<AccountUseCase>(Lifetime.Singleton);
+            builder.Register<AchievementUseCase>(Lifetime.Scoped);
             builder.Register<DateUseCase>(Lifetime.Scoped);
             builder.Register<DayUseCase>(Lifetime.Scoped);
             builder.Register<EnemyWanderUseCase>(Lifetime.Scoped);
@@ -110,6 +112,7 @@ namespace GameOff2026.Game.Installer
             builder.UseEntryPoints(Lifetime.Scoped, entryPoints =>
             {
                 entryPoints.Add<AccountPresenter>();
+                entryPoints.Add<AchievementPresenter>();
                 entryPoints.Add<ButtonPresenter>();
                 entryPoints.Add<DatePresenter>();
                 entryPoints.Add<DayPresenter>();
@@ -136,6 +139,7 @@ namespace GameOff2026.Game.Installer
 
             // Facade
             builder.Register<AccountFacade>(Lifetime.Scoped);
+            builder.Register<AchievementFacade>(Lifetime.Scoped);
             builder.Register<ButtonFacade>(Lifetime.Scoped);
             builder.Register<DateFacade>(Lifetime.Scoped);
             builder.Register<DayFacade>(Lifetime.Scoped);
@@ -162,6 +166,7 @@ namespace GameOff2026.Game.Installer
             builder.RegisterFindObjectsByType<BaseButtonView>();
             builder.RegisterFindObjectsByType<GameModalButtonView>();
             builder.RegisterFindObjectsByType<BaseGameModalView>();
+            builder.RegisterComponentInHierarchy<AchievementView>();
             builder.RegisterComponentInHierarchy<ClearView>();
             builder.RegisterComponentInHierarchy<DateShiftButtonView>();
             builder.RegisterComponentInHierarchy<DateView>();

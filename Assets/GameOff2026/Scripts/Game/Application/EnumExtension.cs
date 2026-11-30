@@ -138,5 +138,18 @@ namespace GameOff2026.Game.Application
                 _ => throw new QuitExceptionVO(ExceptionConfig.INVALID_FIELD),
             };
         }
+
+        public static AchievementEffectVO ToAchievementEffect(this AchievementRankType self)
+        {
+            return self switch
+            {
+                AchievementRankType.Normal => AchievementConfig.NORMAL,
+                AchievementRankType.Gold => AchievementConfig.GOLD,
+                AchievementRankType.Silver => AchievementConfig.SILVER,
+                AchievementRankType.Bronze => AchievementConfig.BRONZE,
+                AchievementRankType.Platinum => AchievementConfig.PLATINUM,
+                _ => throw new QuitExceptionVO(ExceptionConfig.INVALID_ACHIEVEMENT_RANK),
+            };
+        }
     }
 }
