@@ -370,4 +370,18 @@ namespace GameOff2026.Game.Application
             this.isSelf = isSelf;
         }
     }
+
+    public sealed class AchievementVO
+    {
+        public readonly AchievementType type;
+        public readonly AchievementRankType rank;
+        public readonly int value;
+
+        public AchievementVO(int type, int rank, int value)
+        {
+            this.type = type.ToAchievementType();
+            this.rank = rank.ToAchievementRankType();
+            this.value = value;
+        }
+    }
 }

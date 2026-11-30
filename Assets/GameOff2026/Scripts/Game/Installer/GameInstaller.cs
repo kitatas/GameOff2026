@@ -29,6 +29,7 @@ namespace GameOff2026.Game.Installer
             // DataStore
             builder.RegisterInstance<MemoryDatabase>(new MemoryDatabase(memoryFile.bytes));
             builder.RegisterInstance<FieldTable>(fieldTable);
+            builder.Register<MemoryDbData>(Lifetime.Scoped);
 
             // Entity
             builder.Register<DateEntity>(Lifetime.Scoped);
@@ -62,6 +63,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<TapScreenPorts>(Lifetime.Scoped);
 
             // Repository
+            builder.Register<AchievementRepository>(Lifetime.Scoped);
             builder.Register<FieldPatternRepository>(Lifetime.Scoped);
             builder.Register<FieldRepository>(Lifetime.Scoped);
             builder.Register<ShopItemRepository>(Lifetime.Scoped);
