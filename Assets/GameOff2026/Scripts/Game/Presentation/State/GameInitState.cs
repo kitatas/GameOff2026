@@ -8,6 +8,7 @@ namespace GameOff2026.Game.Presentation.State
 {
     public sealed class GameInitState : BaseGameState
     {
+        private readonly AchievementUseCase _achievementUseCase;
         private readonly DateUseCase _dateUseCase;
         private readonly DayUseCase _dayUseCase;
         private readonly FloorUseCase _floorUseCase;
@@ -18,10 +19,12 @@ namespace GameOff2026.Game.Presentation.State
         private readonly StaminaUseCase _staminaUseCase;
         private readonly TapScreenUseCase _tapScreenUseCase;
 
-        public GameInitState(DateUseCase dateUseCase, DayUseCase dayUseCase, FloorUseCase floorUseCase,
-            HudRootUseCase hudRootUseCase, MoneyUseCase moneyUseCase, RankingUseCase rankingUseCase,
-            ShopUseCase shopUseCase, StaminaUseCase staminaUseCase, TapScreenUseCase tapScreenUseCase)
+        public GameInitState(AchievementUseCase achievementUseCase, DateUseCase dateUseCase, DayUseCase dayUseCase,
+            FloorUseCase floorUseCase, HudRootUseCase hudRootUseCase, MoneyUseCase moneyUseCase,
+            RankingUseCase rankingUseCase, ShopUseCase shopUseCase, StaminaUseCase staminaUseCase,
+            TapScreenUseCase tapScreenUseCase)
         {
+            _achievementUseCase = achievementUseCase;
             _dateUseCase = dateUseCase;
             _dayUseCase = dayUseCase;
             _floorUseCase = floorUseCase;
@@ -51,6 +54,7 @@ namespace GameOff2026.Game.Presentation.State
             _staminaUseCase.Init();
 
             await (
+                _achievementUseCase.PublishAchievementContentsAsync(token),
                 _dateUseCase.InitAsync(token),
                 _hudRootUseCase.FadeAsync(Fade.Out, token),
                 _shopUseCase.PublishShopsAsync(token),
