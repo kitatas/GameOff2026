@@ -74,4 +74,16 @@ namespace GameOff2026.Game.Application
     {
         public const string IMG_PATH = "Assets/Externals/Sprites/UI/shop_item.png[shop_item_{0}]";
     }
+
+    public sealed class AchievementConfig
+    {
+        public static readonly AchievementType[] ACHIEVEMENTS =
+        {
+            AchievementType.Play,
+            AchievementType.Score,
+            AchievementType.Floor,
+            AchievementType.Treasure,
+            AchievementType.Clear,
+        };
+    }
 }

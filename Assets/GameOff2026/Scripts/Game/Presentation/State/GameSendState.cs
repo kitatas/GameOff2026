@@ -10,12 +10,14 @@ namespace GameOff2026.Game.Presentation.State
 {
     public sealed class GameSendState : BaseGameState
     {
+        private readonly DayUseCase _dayUseCase;
         private readonly GameModalUseCase _gameModalUseCase;
         private readonly LoadingUseCase _loadingUseCase;
         private readonly SendUseCase _sendUseCase;
 
-        public GameSendState(LoadingUseCase loadingUseCase, SendUseCase sendUseCase, GameModalUseCase gameModalUseCase)
+        public GameSendState(DayUseCase dayUseCase, LoadingUseCase loadingUseCase, SendUseCase sendUseCase, GameModalUseCase gameModalUseCase)
         {
+            _dayUseCase = dayUseCase;
             _loadingUseCase = loadingUseCase;
             _sendUseCase = sendUseCase;
             _gameModalUseCase = gameModalUseCase;
@@ -37,6 +39,7 @@ namespace GameOff2026.Game.Presentation.State
         {
             await _loadingUseCase.FadeAsync(Fade.In, token);
             await (
+                _sendUseCase.UpdateProgressAsync(_dayUseCase.IsMaxDay(), token),
                 _sendUseCase.SendScoreAsync(token)
             );
 

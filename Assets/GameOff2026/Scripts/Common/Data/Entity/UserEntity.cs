@@ -23,5 +23,25 @@ namespace GameOff2026.Common.Data.Entity
             var user = new UserVO(localUser, playFabUser);
             Set(user);
         }
+
+        public ProgressVO Find(int type)
+        {
+            if (achievement.TryGetValue(type, out var progress)) return progress;
+            return new ProgressVO(type, 0);
+        }
+
+        public void UpdateProgress(ProgressVO[] progresses)
+        {
+            var playFabUser = PlayFabUserVO.UpdateProgresses(value.playFabUser, progresses);
+            Set(new UserVO(value.localUser, playFabUser));
+            _achievement = null;
+        }
+
+        public bool IsEqualEntityId(string id) => value.playFabUser.entityId == id;
+
+        public void ClearAchievement()
+        {
+            _achievement = null;
+        }
     }
 }

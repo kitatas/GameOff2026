@@ -27,6 +27,20 @@ namespace GameOff2026.Game.Application
                 : throw new QuitExceptionVO(ExceptionConfig.INVALID_SHOP_ITEM_ID);
         }
 
+        public static AchievementType ToAchievementType(this int self)
+        {
+            return FastEnum.IsDefined<AchievementType>(self)
+                ? (AchievementType)self
+                : throw new QuitExceptionVO(ExceptionConfig.INVALID_ACHIEVEMENT);
+        }
+
+        public static AchievementRankType ToAchievementRankType(this int self)
+        {
+            return FastEnum.IsDefined<AchievementRankType>(self)
+                ? (AchievementRankType)self
+                : throw new QuitExceptionVO(ExceptionConfig.INVALID_ACHIEVEMENT_RANK);
+        }
+
         public static Vector2Int ToVector2(this Direction self)
         {
             return self switch

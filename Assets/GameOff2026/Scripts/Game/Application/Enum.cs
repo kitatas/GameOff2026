@@ -95,4 +95,24 @@ namespace GameOff2026.Game.Application
         ShopPriceRate = 3,
         ThroughBlock = 4,
     }
+
+    public enum AchievementType
+    {
+        None = 0,
+        Play = 1,
+        Score = 2,
+        Floor = 3,
+        Treasure = 4,
+        Clear = 5,
+    }
+
+    public enum AchievementRankType
+    {
+        None = 0,
+        Normal = 1,
+        Bronze = 2,
+        Silver = 3,
+        Gold = 4,
+        Platinum = 5,
+    }
 }
