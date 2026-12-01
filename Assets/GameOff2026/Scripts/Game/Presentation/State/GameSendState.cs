@@ -14,13 +14,16 @@ namespace GameOff2026.Game.Presentation.State
         private readonly GameModalUseCase _gameModalUseCase;
         private readonly LoadingUseCase _loadingUseCase;
         private readonly SendUseCase _sendUseCase;
+        private readonly StaminaUseCase _staminaUseCase;
 
-        public GameSendState(DayUseCase dayUseCase, LoadingUseCase loadingUseCase, SendUseCase sendUseCase, GameModalUseCase gameModalUseCase)
+        public GameSendState(DayUseCase dayUseCase, LoadingUseCase loadingUseCase, SendUseCase sendUseCase,
+            GameModalUseCase gameModalUseCase, StaminaUseCase staminaUseCase)
         {
             _dayUseCase = dayUseCase;
             _loadingUseCase = loadingUseCase;
             _sendUseCase = sendUseCase;
             _gameModalUseCase = gameModalUseCase;
+            _staminaUseCase = staminaUseCase;
         }
 
         public override GameState state => GameState.Send;
@@ -38,8 +41,10 @@ namespace GameOff2026.Game.Presentation.State
         private async UniTask SendAsync(CancellationToken token)
         {
             await _loadingUseCase.FadeAsync(Fade.In, token);
+
+            var isClear = _dayUseCase.IsMaxDay() && _staminaUseCase.IsEmpty();
             await (
-                _sendUseCase.UpdateProgressAsync(_dayUseCase.IsMaxDay(), token),
+                _sendUseCase.UpdateProgressAsync(isClear, token),
                 _sendUseCase.SendScoreAsync(token)
             );
 
