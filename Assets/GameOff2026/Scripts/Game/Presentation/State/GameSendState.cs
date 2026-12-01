@@ -42,7 +42,7 @@ namespace GameOff2026.Game.Presentation.State
         {
             await _loadingUseCase.FadeAsync(Fade.In, token);
 
-            var isClear = _dayUseCase.IsMaxDay() && _staminaUseCase.IsEmpty();
+            var isClear = _dayUseCase.IsOverLastDay() || _staminaUseCase.IsEmpty();
             await (
                 _sendUseCase.UpdateProgressAsync(isClear, token),
                 _sendUseCase.SendScoreAsync(token)

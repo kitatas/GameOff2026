@@ -38,14 +38,17 @@ namespace GameOff2026.Game.Domain.UseCase
                 _day.Value = _dayEntity.value;
             }
 
-            _isShift.Value = !IsMaxDay();
+            // _isShift.Value = !IsMaxDay();
         }
 
-        public bool IsMaxDay()
+        public bool IsOverLastDay()
         {
-            return
-                _dateEntity.value is DateType.Night &&
-                _dayEntity.value == DayConfig.MAX_DAY;
+            return _dayEntity.value > DayConfig.MAX_DAY;
+        }
+
+        public bool IsLastNight()
+        {
+            return _dayEntity.value == DayConfig.MAX_DAY && _dateEntity.value is DateType.Night;
         }
 
         void IDisposable.Dispose()

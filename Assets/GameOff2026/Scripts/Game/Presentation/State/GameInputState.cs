@@ -58,7 +58,9 @@ namespace GameOff2026.Game.Presentation.State
             );
 
             _dayUseCase.Dawn();
-            return GameState.Input;
+            return _dayUseCase.IsOverLastDay()
+                ? GameState.Clear
+                : GameState.Input;
         }
     }
 }
