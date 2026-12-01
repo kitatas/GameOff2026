@@ -37,6 +37,7 @@ namespace GameOff2026.Game.Installer
             builder.Register<EnemyEntity>(Lifetime.Scoped);
             builder.Register<FieldEntity>(Lifetime.Scoped);
             builder.Register<FieldPatternEntity>(Lifetime.Scoped);
+            builder.Register<FinishEntity>(Lifetime.Scoped);
             builder.Register<FloorEntity>(Lifetime.Scoped);
             builder.Register<GameModalEntity>(Lifetime.Scoped);
             builder.Register<GameStateEntity>(Lifetime.Scoped);
