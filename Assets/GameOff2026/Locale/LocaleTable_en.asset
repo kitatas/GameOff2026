@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9922837209088
-    m_Localized: Reached a high score of {0}!!
+    m_Localized: Reached a final amount of ${0}!!
     m_Metadata:
       m_Items: []
   - m_Id: 9922837209089
@@ -107,7 +107,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9922837209109
-    m_Localized: Ranking
+    m_Localized: Leaderboard
     m_Metadata:
       m_Items: []
   - m_Id: 9922841403392
@@ -201,15 +201,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9922841403412
-    m_Localized: Pendant
+    m_Localized: Lucky Charm
     m_Metadata:
       m_Items: []
   - m_Id: 9922841403413
-    m_Localized: Ring
+    m_Localized: Discount Charm
     m_Metadata:
       m_Items: []
   - m_Id: 9922841403414
-    m_Localized: xxx
+    m_Localized: Phasing Scroll
     m_Metadata:
       m_Items: []
   - m_Id: 9922841403415
@@ -217,15 +217,179 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9922841403416
-    m_Localized: Increases money earned by {0}%
+    m_Localized: Money Earned +{0}%
     m_Metadata:
       m_Items: []
   - m_Id: 9922841403417
-    m_Localized: Allows you to pass through wooden crates
+    m_Localized: Shop Discount +{0}%
     m_Metadata:
       m_Items: []
   - m_Id: 9922841403418
-    m_Localized: xxxxx
+    m_Localized: Phase Through Crates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 843053014179840
+    m_Localized: Item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1493054132314112
+    m_Localized: Reached floor {0}!!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1493054157479936
+    m_Localized: Collected {0} treasure chests!!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162765455360
+    m_Localized: Objective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621185
+    m_Localized: Basic Rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621186
+    m_Localized: "<line-indent=0%>Gameplay Flow</line-indent>\n<line-indent=2%>1.
+      The game begins during the Daytime of Day 1.\n2. Valid move directions are
+      highlighted. Tap a tile to choose where to move.\n3. Moving 1 tile costs 1
+      Stamina.\n4. Collect all the treasure on the board to advance up 1 floor and
+      switch to a new board.\n5. When you run out of Stamina, the Shop opens. Making
+      a purchase advances you to the next time of day (Day \u2192 Night, Night \u2192
+      Daytime of the next day) and fully restores your Stamina.\n6. Clear the game
+      by running out of Stamina on the Night of Day 7, or by finishing the Night
+      of Day 7 and entering Day 8.\n7. Encountering an enemy results in Game Over.</line-indent>\n<line-indent=0%>Player
+      Movement</line-indent>\n<line-indent=2%>Move 1 tile at a time up, down, left,
+      or right.\nYou cannot move outside the board.\nWhenever the board changes,
+      you restart from the top-left tile.</line-indent>\n<line-indent=0%>Switching
+      Day & Night</line-indent>\n<line-indent=2%>Use the Day/Night toggle button
+      on screen to switch between Day and Night anytime without spending Stamina.\nSwitching
+      does not change the board or your Stamina.\nEach time you switch from Night
+      to Day, the day count advances by 1 day.</line-indent>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621187
+    m_Localized: Tile Types
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621188
+    m_Localized: '<line-indent=0%>Treasure</line-indent>
+
+      <line-indent=2%>Move
+      onto a treasure tile to collect it and earn money.</line-indent>
+
+      <line-indent=0%>Wooden
+      Crates</line-indent>
+
+      <line-indent=2%>Normally impassable.
+
+      Purchasing
+      the "Ghost Scroll" from the Shop allows you to pass through them.</line-indent>
+
+      <line-indent=0%>Day
+      Enemies</line-indent>
+
+      <line-indent=2%>Always visible on the board, and
+      you cannot move onto their tile.
+
+      During the Day, they patrol along Enemy
+      Paths.
+
+      During the Night, they stay in place.</line-indent>
+
+      <line-indent=0%>Night
+      Enemies</line-indent>
+
+      <line-indent=2%>Appear only at Night and patrol
+      along Enemy Paths.
+
+      They disappear when it becomes Day.</line-indent>
+
+      <line-indent=0%>Enemy
+      Paths</line-indent>
+
+      <line-indent=2%>Tiles that enemies can walk on.
+
+      Each
+      time you switch between Day and Night, passable and impassable paths swap.
+
+      You
+      can move onto Enemy Paths regardless of their state.</line-indent>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621189
+    m_Localized: Enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621190
+    m_Localized: Each time you move 1 tile, enemies active during that time of day
+      randomly move to 1 adjacent Enemy Path tile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621191
+    m_Localized: Scoring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621192
+    m_Localized: 'Your final money becomes your score.
+
+      <line-indent=0%>Treasure
+      Value</line-indent>
+
+      <line-indent=2%>The value of each piece of treasure
+      increases as you climb higher floors.
+
+      Purchasing the "Lucky Charm" increases
+      the money multiplier.</line-indent>
+
+      <line-indent=0%>Spending Money</line-indent>
+
+      <line-indent=2%>Buying
+      items from the Shop reduces your money, which also lowers your score.
+
+      Balance
+      your upgrades against your final score.</line-indent>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621193
+    m_Localized: Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621194
+    m_Localized: 'Whenever you run out of Stamina, the Shop opens.
+
+      Item effects
+      last for the entire run and give you an advantage.
+
+      Purchasing a Discount
+      reduces future prices by the discount percentage.
+
+      Unique Items are special
+      items that can only be obtained once per run.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621195
+    m_Localized: Achievement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621196
+    m_Localized: Achievements are updated based on your run results.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621197
+    m_Localized: Leaderboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621198
+    m_Localized: 'After your run ends, your final money is submitted to the online
+      leaderboards as your score.
+
+      Compete with players from around the world
+      for the highest score!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621184
+    m_Localized: Dodge enemies and collect treasure on a 6x6 board, survive for 7
+      days, and aim for a high score with your final money!
     m_Metadata:
       m_Items: []
   references:

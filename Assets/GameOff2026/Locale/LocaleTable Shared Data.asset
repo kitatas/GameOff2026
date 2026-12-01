@@ -23,6 +23,14 @@ MonoBehaviour:
     m_Key: Achievement_Score
     m_Metadata:
       m_Items: []
+  - m_Id: 1493054132314112
+    m_Key: Achievement_Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1493054157479936
+    m_Key: Achievement_Treasure
+    m_Metadata:
+      m_Items: []
   - m_Id: 9922837209089
     m_Key: Achievement_Clear
     m_Metadata:
@@ -159,6 +167,10 @@ MonoBehaviour:
     m_Key: Hud_Floor
     m_Metadata:
       m_Items: []
+  - m_Id: 843053014179840
+    m_Key: Hud_Item
+    m_Metadata:
+      m_Items: []
   - m_Id: 9922841403405
     m_Key: Name_Rule
     m_Metadata:
@@ -177,6 +189,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9922841403409
     m_Key: Notification_Update
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162765455360
+    m_Key: HowTo_Core
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621184
+    m_Key: HowTo_Core_Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621185
+    m_Key: HowTo_Rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621186
+    m_Key: HowTo_Rule_Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621187
+    m_Key: HowTo_Tile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621188
+    m_Key: HowTo_Tile_Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621189
+    m_Key: HowTo_Enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621190
+    m_Key: HowTo_Enemy_Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621191
+    m_Key: HowTo_Scoring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621192
+    m_Key: HowTo_Scoring_Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621193
+    m_Key: HowTo_Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621194
+    m_Key: HowTo_Shop_Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621195
+    m_Key: HowTo_Achieve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621196
+    m_Key: HowTo_Achieve_Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621197
+    m_Key: HowTo_Ranking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826162790621198
+    m_Key: HowTo_Ranking_Description
     m_Metadata:
       m_Items: []
   - m_Id: 9922841403410
