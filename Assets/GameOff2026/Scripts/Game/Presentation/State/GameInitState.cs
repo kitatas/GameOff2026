@@ -11,6 +11,7 @@ namespace GameOff2026.Game.Presentation.State
         private readonly AchievementUseCase _achievementUseCase;
         private readonly DateUseCase _dateUseCase;
         private readonly DayUseCase _dayUseCase;
+        private readonly FinishUseCase _finishUseCase;
         private readonly FloorUseCase _floorUseCase;
         private readonly HudRootUseCase _hudRootUseCase;
         private readonly MoneyUseCase _moneyUseCase;
@@ -21,14 +22,15 @@ namespace GameOff2026.Game.Presentation.State
         private readonly TreasureUseCase _treasureUseCase;
 
         public GameInitState(AchievementUseCase achievementUseCase, DateUseCase dateUseCase, DayUseCase dayUseCase,
-            FloorUseCase floorUseCase, HudRootUseCase hudRootUseCase, MoneyUseCase moneyUseCase,
-            RankingUseCase rankingUseCase, ShopUseCase shopUseCase, StaminaUseCase staminaUseCase,
-            TapScreenUseCase tapScreenUseCase, TreasureUseCase treasureUseCase)
+            FinishUseCase finishUseCase, FloorUseCase floorUseCase, HudRootUseCase hudRootUseCase,
+            MoneyUseCase moneyUseCase, RankingUseCase rankingUseCase, ShopUseCase shopUseCase,
+            StaminaUseCase staminaUseCase, TapScreenUseCase tapScreenUseCase, TreasureUseCase treasureUseCase)
         {
             _achievementUseCase = achievementUseCase;
             _dateUseCase = dateUseCase;
             _dayUseCase = dayUseCase;
             _floorUseCase = floorUseCase;
+            _finishUseCase = finishUseCase;
             _hudRootUseCase = hudRootUseCase;
             _moneyUseCase = moneyUseCase;
             _rankingUseCase = rankingUseCase;
@@ -52,6 +54,7 @@ namespace GameOff2026.Game.Presentation.State
             _floorUseCase.Init();
             _moneyUseCase.Init();
             _dayUseCase.Init();
+            _finishUseCase.Init();
             _shopUseCase.Init();
             _staminaUseCase.Init();
             _treasureUseCase.Init();

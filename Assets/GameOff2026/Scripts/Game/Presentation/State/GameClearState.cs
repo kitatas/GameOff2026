@@ -27,6 +27,7 @@ namespace GameOff2026.Game.Presentation.State
 
         public override async UniTask<GameState> TickAsync(CancellationToken token)
         {
+            _finishUseCase.Set(FinishType.Clear);
             await _finishUseCase.FadeAsync(FinishType.Clear, Fade.In, token);
             await UniTaskHelper.DelayAsync(1.0f, token);
             await _finishUseCase.FadeAsync(FinishType.Clear, Fade.Out, token);

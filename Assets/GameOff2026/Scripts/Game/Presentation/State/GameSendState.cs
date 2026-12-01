@@ -10,20 +10,18 @@ namespace GameOff2026.Game.Presentation.State
 {
     public sealed class GameSendState : BaseGameState
     {
-        private readonly DayUseCase _dayUseCase;
+        private readonly FinishUseCase _finishUseCase;
         private readonly GameModalUseCase _gameModalUseCase;
         private readonly LoadingUseCase _loadingUseCase;
         private readonly SendUseCase _sendUseCase;
-        private readonly StaminaUseCase _staminaUseCase;
 
-        public GameSendState(DayUseCase dayUseCase, LoadingUseCase loadingUseCase, SendUseCase sendUseCase,
-            GameModalUseCase gameModalUseCase, StaminaUseCase staminaUseCase)
+        public GameSendState(FinishUseCase finishUseCase, LoadingUseCase loadingUseCase, SendUseCase sendUseCase,
+            GameModalUseCase gameModalUseCase)
         {
-            _dayUseCase = dayUseCase;
+            _finishUseCase = finishUseCase;
             _loadingUseCase = loadingUseCase;
             _sendUseCase = sendUseCase;
             _gameModalUseCase = gameModalUseCase;
-            _staminaUseCase = staminaUseCase;
         }
 
         public override GameState state => GameState.Send;
@@ -42,9 +40,8 @@ namespace GameOff2026.Game.Presentation.State
         {
             await _loadingUseCase.FadeAsync(Fade.In, token);
 
-            var isClear = _dayUseCase.IsOverLastDay() || _staminaUseCase.IsEmpty();
             await (
-                _sendUseCase.UpdateProgressAsync(isClear, token),
+                _sendUseCase.UpdateProgressAsync(_finishUseCase.IsClear(), token),
                 _sendUseCase.SendScoreAsync(token)
             );
 
