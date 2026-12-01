@@ -10,20 +10,24 @@ namespace GameOff2026.Game.Domain.UseCase
         private readonly DateEntity _dateEntity;
         private readonly DayEntity _dayEntity;
         private readonly ReactiveProperty<int> _day;
+        private readonly ReactiveProperty<bool> _isShift;
 
         public DayUseCase(DateEntity dateEntity, DayEntity dayEntity)
         {
             _dateEntity = dateEntity;
             _dayEntity = dayEntity;
             _day = new BindableReactiveProperty<int>();
+            _isShift = new BindableReactiveProperty<bool>();
         }
 
         public ReadOnlyReactiveProperty<int> day => _day.ToReadOnlyReactiveProperty();
+        public ReadOnlyReactiveProperty<bool> isShift => _isShift.ToReadOnlyReactiveProperty();
 
         public void Init()
         {
             _dayEntity.Reset();
             _day.Value = _dayEntity.value;
+            _isShift.Value = true;
         }
 
         public void Dawn()
@@ -33,15 +37,9 @@ namespace GameOff2026.Game.Domain.UseCase
                 _dayEntity.Increment();
                 _day.Value = _dayEntity.value;
             }
-        }
 
-        public bool IsFirstTime()
-        {
-            return
-                _dateEntity.value is DateType.Day &&
-                _dayEntity.value == 1;
+            _isShift.Value = !IsMaxDay();
         }
-
 
         public bool IsMaxDay()
         {
@@ -53,6 +51,7 @@ namespace GameOff2026.Game.Domain.UseCase
         void IDisposable.Dispose()
         {
             _day?.Dispose();
+            _isShift?.Dispose();
         }
     }
 }

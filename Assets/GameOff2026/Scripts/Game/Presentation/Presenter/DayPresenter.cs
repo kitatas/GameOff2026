@@ -21,6 +21,10 @@ namespace GameOff2026.Game.Presentation.Presenter
 
         void IStartable.Start()
         {
+            _dayUseCase.isShift
+                .Subscribe(_dayFacade.SetInteractableShift)
+                .AddTo(_disposable);
+
             _dayUseCase.day
                 .Subscribe(_dayFacade.Render)
                 .AddTo(_disposable);
