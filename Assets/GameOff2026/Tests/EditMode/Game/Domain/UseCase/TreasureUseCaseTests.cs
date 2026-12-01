@@ -25,11 +25,11 @@ namespace GameOff2026.Tests.EditMode.Game.Domain.UseCase
         }
 
         [Test]
-        public void SetUp_EntityHasTreasure_ResetsEntityAndUseCaseValue()
+        public void Init_EntityHasTreasure_ResetsEntityAndUseCaseValue()
         {
             _treasureEntity.Add(5);
 
-            _useCase.SetUp();
+            _useCase.Init();
 
             Assert.AreEqual(0, _treasureEntity.value);
             Assert.AreEqual(0, _useCase.treasure.CurrentValue);
@@ -38,7 +38,7 @@ namespace GameOff2026.Tests.EditMode.Game.Domain.UseCase
         [Test]
         public void Add_AmountProvided_UpdatesEntityAndUseCaseValue()
         {
-            _useCase.SetUp();
+            _useCase.Init();
 
             _useCase.Add(4);
 

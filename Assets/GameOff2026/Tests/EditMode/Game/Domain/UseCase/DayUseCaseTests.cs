@@ -66,17 +66,26 @@ namespace GameOff2026.Tests.EditMode.Game.Domain.UseCase
             Assert.AreEqual(0, ((IReadOnlyBindableReactiveProperty<int>)day).Value);
         }
 
-        [TestCase(DateType.Day, 7, false)]
+        [TestCase(7, false)]
+        [TestCase(8, true)]
+        public void IsOverLastDay_DayAtOrAboveBoundary_ReturnsExpected(int day, bool expected)
+        {
+            _dayEntity.Set(day);
+
+            Assert.AreEqual(expected, _useCase.IsOverLastDay());
+        }
+
         [TestCase(DateType.Night, 6, false)]
+        [TestCase(DateType.Day, 7, false)]
         [TestCase(DateType.Night, 7, true)]
         [TestCase(DateType.Night, 8, false)]
-        public void IsMaxDay_DateAndDay_ReturnsWhetherNightIsAtMaximum(
+        public void IsLastNight_DateAndDayAtBoundary_ReturnsExpected(
             DateType date, int day, bool expected)
         {
             _dateEntity.Set(date);
             _dayEntity.Set(day);
 
-            Assert.AreEqual(expected, _useCase.IsMaxDay());
+            Assert.AreEqual(expected, _useCase.IsLastNight());
         }
     }
 }

@@ -192,5 +192,47 @@ namespace GameOff2026.Tests.EditMode.Game.Application
         {
             Assert.Throws<QuitExceptionVO>(() => 99.ToShopItemId());
         }
+
+        [TestCase(1, AchievementType.Play)]
+        [TestCase(2, AchievementType.Score)]
+        [TestCase(5, AchievementType.Clear)]
+        public void ToAchievementType_ValidValue_ReturnsMatchingEnum(int value, AchievementType expected)
+        {
+            Assert.AreEqual(expected, value.ToAchievementType());
+        }
+
+        [Test]
+        public void ToAchievementType_UndefinedValue_ThrowsQuitException()
+        {
+            Assert.Throws<QuitExceptionVO>(() => 99.ToAchievementType());
+        }
+
+        [TestCase(1, AchievementRankType.Normal)]
+        [TestCase(2, AchievementRankType.Bronze)]
+        [TestCase(5, AchievementRankType.Platinum)]
+        public void ToAchievementRankType_ValidValue_ReturnsMatchingEnum(int value, AchievementRankType expected)
+        {
+            Assert.AreEqual(expected, value.ToAchievementRankType());
+        }
+
+        [Test]
+        public void ToAchievementRankType_UndefinedValue_ThrowsQuitException()
+        {
+            Assert.Throws<QuitExceptionVO>(() => 99.ToAchievementRankType());
+        }
+
+        [Test]
+        public void ToAchievementEffect_GoldRank_ReturnsGoldEffect()
+        {
+            var actual = AchievementRankType.Gold.ToAchievementEffect();
+
+            Assert.AreSame(AchievementConfig.GOLD, actual);
+        }
+
+        [Test]
+        public void ToAchievementEffect_NoneRank_ThrowsQuitException()
+        {
+            Assert.Throws<QuitExceptionVO>(() => AchievementRankType.None.ToAchievementEffect());
+        }
     }
 }
